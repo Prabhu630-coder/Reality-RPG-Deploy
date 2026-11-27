@@ -854,3 +854,52 @@ body::before { display: none; }
 .tag-mental-health { background: #fbf0f6; color: #99527a; border-color: #efd5e3; }
 .tag-self-building { background: #eaf8fb; color: #14768a; border-color: #ccebf1; }
 .tag-daily-chores { background: #fff4e9; color: #9a5c20; border-color: #f2ddc7; }
+
+
+/* Skills I Own: keep Edit and Delete side by side */
+.skill-card .skill-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.skill-card .skill-actions > form {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.skill-card .skill-actions > .skill-edit {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.skill-card .skill-actions > .skill-edit > summary {
+  display: inline-flex;
+  width: auto;
+  margin: 0;
+  list-style: none;
+}
+
+.skill-card .skill-actions > .skill-edit > summary::-webkit-details-marker {
+  display: none;
+}
+
+.skill-card .skill-actions .small-action-btn {
+  min-width: 58px;
+  min-height: 31px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .skill-card .skill-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+  }
+}
