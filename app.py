@@ -154,11 +154,16 @@ def init_db():
             proficiency TEXT NOT NULL DEFAULT 'Beginner',
             created_at TEXT NOT NULL,
             UNIQUE(user_id, name)
-        )"""    ]
+        )"""
+    ]
 
     with connect() as db:
         for statement in schema:
             execute(db, statement)
+
+        # Safe migration for databases created before goal achievement tracking.
+        execute(db, "ALTER TABLE goals ADD COLUMN IF NOT EXISTS achieved INTEGER NOT NULL DEFAULT 0")
+        execute(db, "ALTER TABLE goals ADD COLUMN IF NOT EXISTS achieved_at TEXT")
 
         count = execute(db, "SELECT COUNT(*) FROM quests").fetchone()[0]
         if count == 0:
@@ -991,6 +996,40 @@ def edit_goal(goal_id):
             flash("Goal updated.", "success")
         else:
             flash("Goal not found.", "error")
+    return redirect(url_for("index") + "#growth-hub")
+
+
+@app.post("/goal/<int:goal_id>/achieve")
+def achieve_goal(goal_id):
+    """Mark a user's goal as achieved without awarding quest XP."""
+    with connect() as db:
+        result = execute(
+            db,
+            """UPDATE goals SET achieved=1, achieved_at=%s, progress=100
+               WHERE id=%s AND user_id=%s AND achieved=0""",
+            (datetime.now().isoformat(timespec="seconds"), goal_id, session["user_id"])
+        )
+        if result.cursor.rowcount:
+            flash("Goal marked as achieved. Well done!", "success")
+        else:
+            flash("Goal not found or already achieved.", "error")
+    return redirect(url_for("index") + "#growth-hub")
+
+
+@app.post("/goal/<int:goal_id>/reopen")
+def reopen_goal(goal_id):
+    """Move an achieved goal back to the active list."""
+    with connect() as db:
+        result = execute(
+            db,
+            """UPDATE goals SET achieved=0, achieved_at=NULL
+               WHERE id=%s AND user_id=%s AND achieved=1""",
+            (goal_id, session["user_id"])
+        )
+        if result.cursor.rowcount:
+            flash("Goal moved back to active goals.", "success")
+        else:
+            flash("Achieved goal not found.", "error")
     return redirect(url_for("index") + "#growth-hub")
 
 

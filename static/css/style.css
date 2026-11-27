@@ -576,3 +576,19 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .skill-add-form, .skills-grid { grid-template-columns:1fr; }
   .growth-panel-head { align-items:flex-start; }
 }
+
+/* Goal achievement controls */
+.goal-actions { display:flex; justify-content:flex-start; margin:10px 0 2px; }
+.achieve-btn { padding:8px 12px; border:1px solid rgba(110,231,183,.42); border-radius:8px; background:rgba(110,231,183,.09); color:#a7f3d0; font-size:11px; font-weight:600; cursor:pointer; }
+.achieve-btn:hover { background:rgba(110,231,183,.16); border-color:rgba(110,231,183,.7); }
+.achieved-list { margin-top:14px; padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(110,231,183,.035); }
+.achieved-list > summary { color:var(--green); font-size:12px; font-weight:600; cursor:pointer; }
+.achieved-item { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+.achieved-item:last-child { border-bottom:0; }
+.achieved-item > div:first-child { display:grid; gap:3px; min-width:0; }
+.achieved-item strong { font-size:12px; overflow-wrap:anywhere; }
+.achieved-item span { color:var(--muted); font-size:10px; }
+.achieved-actions { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.achieved-actions form { margin:0; }
+.reopen-btn { border:0; background:none; color:#9ebfff; font-size:11px; cursor:pointer; padding:6px 0; }
+@media (max-width:520px) { .achieved-item { align-items:flex-start; flex-direction:column; } }
