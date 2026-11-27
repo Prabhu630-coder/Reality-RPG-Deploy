@@ -1,5 +1,5 @@
 /* ==========================================================================
-   REALITY RPG — Design System v7
+   REALITY RPG: Design System v8
    One consolidated stylesheet (replaces the old layered overrides).
    Sections: 1 Tokens · 2 Base · 3 Layout · 4 Components · 5 Quests ·
              6 Forms · 7 Evidence · 8 Mindset · 9 Coding · 10 Modal ·
@@ -592,3 +592,265 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 .achieved-actions form { margin:0; }
 .reopen-btn { border:0; background:none; color:#9ebfff; font-size:11px; cursor:pointer; padding:6px 0; }
 @media (max-width:520px) { .achieved-item { align-items:flex-start; flex-direction:column; } }
+
+
+/* LIGHT BLUE AND WHITE THEME */
+:root {
+  color-scheme: light;
+  --bg: #f3f8ff;
+  --bg-2: #edf5ff;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #eaf2fc;
+  --field: #ffffff;
+  --line: #dce7f4;
+  --line-2: #c8d8eb;
+  --line-accent: #b7d1f3;
+  --text: #172b45;
+  --text-2: #40546d;
+  --muted: #64778f;
+  --faint: #8293a8;
+  --violet: #3978c9;
+  --violet-2: #2563eb;
+  --blue: #2563eb;
+  --cyan: #0891b2;
+  --green: #0f9f78;
+  --amber: #b7791f;
+  --pink: #c05b91;
+  --red: #d14355;
+  --grad: #2563eb;
+  --grad-soft: #eaf3ff;
+  --shadow-1: 0 5px 20px rgba(31, 65, 110, .07);
+  --shadow-glow: 0 0 0 1px rgba(37, 99, 235, .08), 0 8px 24px rgba(37, 99, 235, .08);
+}
+
+body {
+  color: var(--text);
+  background: #f3f8ff;
+  background-attachment: initial;
+}
+body::before { display: none; }
+.ambient { display: none; }
+::selection { background: #cfe2ff; color: #17365d; }
+::-webkit-scrollbar-thumb { background: #c4d5e9; }
+
+.topbar {
+  background: rgba(255, 255, 255, .94);
+  border-bottom-color: var(--line);
+  box-shadow: 0 2px 12px rgba(31, 65, 110, .04);
+}
+.brand { color: var(--text); }
+.brand-mark {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+.brand-accent, .slash, .section-heading .slash { color: #2563eb; }
+.icon-btn, .logout-btn {
+  background: #ffffff;
+  border-color: var(--line-2);
+  color: var(--text-2);
+}
+.icon-btn:hover, .logout-btn:hover {
+  border-color: #8db7ed;
+  color: #1d4f91;
+  background: #edf5ff;
+}
+.hero h1 span, .coding-stat strong {
+  background: none;
+  color: #2563eb;
+  -webkit-text-fill-color: #2563eb;
+}
+.hero-emblem {
+  background: #eaf3ff;
+  border-color: #c9ddf5;
+}
+.hero-emblem::before { border-color: #9dbfe9; }
+.hero-emblem.has-photo { border-color: #a9c9ef; box-shadow: 0 5px 18px rgba(37, 99, 235, .12); }
+.emblem-ring { border-color: #6b9edc; color: #2563eb; box-shadow: none; }
+
+.panel {
+  background: #ffffff;
+  border-color: var(--line);
+  box-shadow: var(--shadow-1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.panel:hover { border-color: #c5d8ee; }
+.primary-btn {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: none;
+}
+.primary-btn:hover { background: #1d4ed8; box-shadow: 0 4px 12px rgba(37, 99, 235, .16); }
+.secondary-btn {
+  background: #f5f9ff;
+  border-color: #cbdcf0;
+  color: #31506f;
+}
+.secondary-btn:hover { border-color: #8db7ed; background: #eaf3ff; color: #1d4f91; }
+.secondary-btn span { color: #2563eb; }
+.danger-btn { background: #fff5f5; border-color: #f0c4ca; color: #b83245; }
+.danger-btn:hover { background: #ffebee; }
+
+.flash.success { border-color: #b7e5d5; border-left-color: #0f9f78; color: #176b55; background: #f0fbf7; }
+.flash.error { border-color: #f0c4ca; border-left-color: #d14355; color: #a52d40; background: #fff5f5; }
+
+.level-panel {
+  background: #eaf3ff;
+  border-color: #c9ddf5;
+  box-shadow: none;
+}
+.rank-pill { color: #245b9b; background: #dcecff; border-color: #c0d9f6; }
+.level-number { background: none; color: #1d4f91; -webkit-text-fill-color: #1d4f91; }
+.xp-total strong { color: #087e9b; }
+.progress-meta span:last-child, .level-foot b { color: #2563eb; }
+.progress-track, .stat-track { background: #dce8f6; }
+.progress-fill { background: #3478d4; }
+.progress-fill::after { display: none; }
+.stat-icon { background: #edf5ff; border-color: #d4e4f7; color: #3978c9; }
+.fill-1 { background: #3978c9; }
+.fill-2 { background: #0f9f78; }
+.fill-3 { background: #c28a2c; }
+.fill-4 { background: #2563eb; }
+.fill-5 { background: #8b6ab5; }
+.fill-6 { background: #0891b2; }
+.fill-7 { background: #d45b70; }
+.tag { background: #edf4ff; color: #315f99; border-color: #d7e5f6; }
+.tag-coding { background: #edf4ff; color: #315f99; }
+.tag-strength { background: #eaf8f3; color: #16765b; border-color: #ccebdd; }
+
+.quest-card, .evidence-card, .coding-stat, .mini-panel, .quote-panel,
+.evidence-summary, .daily-thought, .thought-library, .coding-logger,
+.coding-history, .timeline, .growth-panel, .skills-panel {
+  background: #ffffff;
+  border-color: var(--line);
+  box-shadow: var(--shadow-1);
+}
+.quest-card:hover, .evidence-card:hover { box-shadow: 0 8px 22px rgba(31, 65, 110, .09); border-color: #b9d1ed; }
+.mini-icon, .evidence-icon { background: #edf5ff; border-color: #d4e4f7; color: #3978c9; }
+.mini-line { background: #3978c9; }
+.quote-panel { background: #edf5ff; }
+.quote-mark { color: #3978c9; }
+.quote-panel p { color: #40546d; }
+.quote-panel .mono { color: #8293a8; }
+.github-card { background: #f8fbff; border-color: #d6e4f4; }
+.github-card .evidence-icon { background: #edf5ff; }
+.timeline-dot { box-shadow: none; }
+.timeline-kind { color: #3978c9; background: #f5f9ff; }
+.daily-thought { background: #eaf3ff; border-color: #c9ddf5; }
+.daily-thought::after { color: rgba(37, 99, 235, .07); }
+.daily-thought blockquote { color: #203b5b; }
+.thought-row { color: var(--text-2); }
+.mini-action:hover { border-color: #c4d9f2; background: #edf5ff; color: #245b9b; }
+
+.form-stack label, .skill-add-form label { color: #40546d; }
+.form-stack input, .form-stack select, .form-stack textarea, .thought-add input,
+.skill-add-form input, .skill-add-form select {
+  color: #20364f;
+  background: #ffffff;
+  border-color: #cbd9e9;
+}
+.form-stack input:hover, .form-stack select:hover, .form-stack textarea:hover { border-color: #9dbce0; }
+.form-stack input:focus, .form-stack select:focus, .form-stack textarea:focus,
+.thought-add input:focus {
+  border-color: #4f8bd8;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+  background: #ffffff;
+}
+.form-stack input::placeholder, .form-stack textarea::placeholder,
+.thought-add input::placeholder { color: #91a1b4; }
+.form-stack select option { background: #ffffff; color: #20364f; }
+.check-line input { accent-color: #2563eb; }
+.empty-state, .timeline-empty { border-color: #cbd9e9; }
+
+.modal { background: #ffffff; border-color: #d4e2f2; box-shadow: 0 20px 60px rgba(31, 65, 110, .18); }
+.modal-close { background: #f5f9ff; border-color: var(--line); color: #64778f; }
+.modal-close:hover { color: #1d4f91; border-color: #a9c9ef; }
+.account-email, .profile-photo-preview { background: #f7faff; border-color: var(--line); }
+.auth-card { background: #ffffff; border-color: #d4e2f2; box-shadow: 0 16px 45px rgba(31, 65, 110, .10); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.auth-symbol { background: #2563eb; color: #ffffff; box-shadow: none; }
+
+/* Growth Hub cards and compact goal actions */
+.growth-icon { background: #edf5ff; color: #3978c9; }
+.long-icon { background: #edf5ff; color: #3978c9; }
+.skill-icon { background: #eaf8f3; color: #168365; }
+.growth-add-form, .skill-add-form { background: #f8fbff; border-color: #dce7f4; }
+.growth-item, .skill-card { background: #fbfdff; border-color: #dce7f4; }
+.goal-percent { color: #2563eb; }
+.goal-track { background: #e2ebf6; }
+.goal-track span { background: #3978c9; }
+.milestone-text b { color: #20364f; }
+.edit-details summary { color: #315f99; }
+.compact-form { background: #f5f9ff; }
+.text-delete { color: #b83245; }
+.skill-level { color: #16765b; }
+.achieved-list { background: #f1faf6; border-color: #cfe9dd; }
+.achieved-list > summary { color: #16765b; }
+.reopen-btn { color: #245b9b; }
+
+.goal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 11px 0 2px;
+}
+.goal-actions > form { margin: 0; }
+.goal-actions .edit-details { position: relative; margin: 0; }
+.goal-actions .edit-details > summary { list-style: none; }
+.goal-actions .edit-details > summary::-webkit-details-marker { display: none; }
+.small-action-btn, .achieve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 31px;
+  padding: 6px 11px;
+  border: 1px solid #cbd9e9;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #31506f;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.small-action-btn:hover { background: #edf5ff; border-color: #9dbce0; color: #1d4f91; }
+.achieve-btn { background: #eaf8f3; border-color: #bfe5d5; color: #16765b; }
+.achieve-btn:hover { background: #dff4eb; border-color: #8ed2b7; }
+.delete-action-btn { background: #fff7f7; border-color: #f0cbd0; color: #b83245; }
+.delete-action-btn:hover { background: #ffebee; border-color: #e9aeb7; color: #9f2438; }
+.goal-edit[open] { z-index: 5; }
+.goal-edit .compact-form {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 20;
+  width: min(340px, 78vw);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid #d4e2f2;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(31, 65, 110, .16);
+}
+.achieved-actions { gap: 8px; }
+.achieved-actions .text-delete { padding: 6px 0; }
+
+@media (max-width: 560px) {
+  .goal-actions { gap: 6px; }
+  .goal-edit .compact-form { width: min(300px, 84vw); }
+}
+
+
+/* Final contrast refinements for the light theme */
+.quest-card:hover { background: #f8fbff; }
+.quest-check { background: #edf5ff; border-color: #d4e4f7; color: #3978c9; }
+.quest-done .quest-title { text-decoration-color: #b8c7d9; }
+.tag-discipline { background: #fff7e8; color: #93651b; border-color: #f1dfb9; }
+.tag-knowledge { background: #edf4ff; color: #315f99; border-color: #d7e5f6; }
+.tag-mental-health { background: #fbf0f6; color: #99527a; border-color: #efd5e3; }
+.tag-self-building { background: #eaf8fb; color: #14768a; border-color: #ccebf1; }
+.tag-daily-chores { background: #fff4e9; color: #9a5c20; border-color: #f2ddc7; }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05051a">
-  <meta name="color-scheme" content="dark">
-  <title>Reality RPG — Level Up IRL</title>
+  <meta name="theme-color" content="#f3f8ff">
+  <meta name="color-scheme" content="light">
+  <title>Reality RPG: Level Up IRL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -75,16 +75,18 @@
             {% if goal.description %}<p>{{ goal.description }}</p>{% endif %}
             <div class="goal-track"><span style="width:{{ goal.progress }}%"></span></div>
             <div class="growth-meta">{% if goal.deadline %}<span>Due {{ goal.deadline }}</span>{% else %}<span>No deadline</span>{% endif %}</div>
-            <div class="goal-actions"><form method="post" action="{{ url_for('achieve_goal', goal_id=goal.id) }}" onsubmit="return confirm('Mark this goal as achieved?')"><button class="achieve-btn">Mark as achieved</button></form></div>
-            <details class="edit-details"><summary>Edit goal</summary>
-              <form method="post" action="{{ url_for('edit_goal', goal_id=goal.id) }}" class="form-stack compact-form">
-                <label>Title<input name="title" value="{{ goal.title }}" maxlength="120" required></label>
-                <label>Details<input name="description" value="{{ goal.description }}" maxlength="500"></label>
-                <div class="two-fields"><label>Target date<input type="date" name="deadline" value="{{ goal.deadline or '' }}"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ goal.progress }}"></label></div>
-                <button class="secondary-btn">Save changes</button>
-              </form>
-            </details>
-            <form method="post" action="{{ url_for('delete_goal', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')"><button class="text-delete">Delete goal</button></form>
+            <div class="goal-actions">
+              <form method="post" action="{{ url_for('achieve_goal', goal_id=goal.id) }}" onsubmit="return confirm('Mark this goal as achieved?')"><button class="achieve-btn">Achieve</button></form>
+              <details class="edit-details goal-edit"><summary class="small-action-btn">Edit</summary>
+                <form method="post" action="{{ url_for('edit_goal', goal_id=goal.id) }}" class="form-stack compact-form">
+                  <label>Title<input name="title" value="{{ goal.title }}" maxlength="120" required></label>
+                  <label>Details<input name="description" value="{{ goal.description }}" maxlength="500"></label>
+                  <div class="two-fields"><label>Target date<input type="date" name="deadline" value="{{ goal.deadline or '' }}"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ goal.progress }}"></label></div>
+                  <button class="secondary-btn">Save changes</button>
+                </form>
+              </details>
+              <form method="post" action="{{ url_for('delete_goal', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')"><button class="small-action-btn delete-action-btn">Delete</button></form>
+            </div>
           </div>
           {% else %}<div class="empty-state growth-empty">No active short-term goals. Add one small win.</div>{% endfor %}
         </div>
@@ -113,17 +115,19 @@
             <div class="goal-track"><span style="width:{{ goal.progress }}%"></span></div>
             {% if goal.milestones %}<div class="milestone-text"><b>Milestones:</b> {{ goal.milestones }}</div>{% endif %}
             <div class="growth-meta">{% if goal.deadline %}<span>Target {{ goal.deadline }}</span>{% else %}<span>No target date</span>{% endif %}</div>
-            <div class="goal-actions"><form method="post" action="{{ url_for('achieve_goal', goal_id=goal.id) }}" onsubmit="return confirm('Mark this goal as achieved?')"><button class="achieve-btn">Mark as achieved</button></form></div>
-            <details class="edit-details"><summary>Edit goal / milestones</summary>
-              <form method="post" action="{{ url_for('edit_goal', goal_id=goal.id) }}" class="form-stack compact-form">
-                <label>Title<input name="title" value="{{ goal.title }}" maxlength="120" required></label>
-                <label>Details<input name="description" value="{{ goal.description }}" maxlength="500"></label>
-                <label>Milestones<textarea name="milestones" rows="2" maxlength="1000">{{ goal.milestones }}</textarea></label>
-                <div class="two-fields"><label>Target date<input type="date" name="deadline" value="{{ goal.deadline or '' }}"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ goal.progress }}"></label></div>
-                <button class="secondary-btn">Save changes</button>
-              </form>
-            </details>
-            <form method="post" action="{{ url_for('delete_goal', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')"><button class="text-delete">Delete goal</button></form>
+            <div class="goal-actions">
+              <form method="post" action="{{ url_for('achieve_goal', goal_id=goal.id) }}" onsubmit="return confirm('Mark this goal as achieved?')"><button class="achieve-btn">Achieve</button></form>
+              <details class="edit-details goal-edit"><summary class="small-action-btn">Edit</summary>
+                <form method="post" action="{{ url_for('edit_goal', goal_id=goal.id) }}" class="form-stack compact-form">
+                  <label>Title<input name="title" value="{{ goal.title }}" maxlength="120" required></label>
+                  <label>Details<input name="description" value="{{ goal.description }}" maxlength="500"></label>
+                  <label>Milestones<textarea name="milestones" rows="2" maxlength="1000">{{ goal.milestones }}</textarea></label>
+                  <div class="two-fields"><label>Target date<input type="date" name="deadline" value="{{ goal.deadline or '' }}"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ goal.progress }}"></label></div>
+                  <button class="secondary-btn">Save changes</button>
+                </form>
+              </details>
+              <form method="post" action="{{ url_for('delete_goal', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')"><button class="small-action-btn delete-action-btn">Delete</button></form>
+            </div>
           </div>
           {% else %}<div class="empty-state growth-empty">No active long-term goals. Think big, start small.</div>{% endfor %}
         </div>
@@ -217,7 +221,7 @@
     </div>
     <aside class="side-stack">
       <article class="panel mini-panel"><div class="mini-icon">⚡</div><div><div class="mini-value">{{ d.completed_today }}</div><div class="mini-label">QUESTS CLEARED TODAY</div></div><div class="mini-line"></div></article>
-      <article class="panel quote-panel"><span class="quote-mark">“</span><p>You don't need a perfect day. You need one real win, then another.</p><span class="mono">— YOUR FUTURE SELF</span></article>
+      <article class="panel quote-panel"><span class="quote-mark">“</span><p>You don't need a perfect day. You need one real win, then another.</p><span class="mono">YOUR FUTURE SELF</span></article>
       <article class="panel evidence-summary"><div class="panel-head"><span class="eyebrow">EVIDENCE LOG</span><span class="evidence-count">{{ d.evidence_count }} RECORDS</span></div><p>Progress is more than a button click. Log the work, then claim the reward.</p><button class="secondary-btn" onclick="document.getElementById('evidence-hub').scrollIntoView({behavior:'smooth'})">Open evidence hub <span>↘</span></button></article>
     </aside>
   </section>
@@ -298,7 +302,7 @@
 <form method="post" action="{{ url_for('add_quest') }}" class="form-stack">
   <label>Quest name<input name="title" placeholder="e.g. Build a mini Java app" maxlength="120" required></label>
   <div class="two-fields"><label>Attribute<select name="attribute"><option>Coding</option><option>Strength</option><option>Discipline</option><option>Knowledge</option><option>Mental Health</option><option>Self Building</option><option>Daily Chores</option></select></label><label>XP reward<input type="number" name="xp" min="1" max="1000" value="50" required></label></div>
-  <label>Custom attribute <span class="optional">(optional — type your own)</span><input name="custom_attribute" maxlength="40" placeholder="e.g. Communication, Finance, Creativity…"></label>
+  <label>Custom attribute <span class="optional">(optional: type your own)</span><input name="custom_attribute" maxlength="40" placeholder="e.g. Communication, Finance, Creativity…"></label>
   <label>Completion method<select name="evidence_type"><option value="manual">Manual quest</option><option value="study">Study session evidence</option><option value="coding">Coding / GitHub evidence</option><option value="workout">Workout evidence</option><option value="quiz">Quiz score evidence (70%+)</option></select></label>
   <button class="primary-btn full">＋ Add quest</button>
 </form></div></div>

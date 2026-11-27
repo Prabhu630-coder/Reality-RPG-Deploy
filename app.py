@@ -843,7 +843,7 @@ def quiz_evidence():
                 (
                     "quiz",
                     f"Quiz: {topic}",
-                    f"Score: {score}/{total} ({percent}%) — practice and retry",
+                    f"Score: {score}/{total} ({percent}%) : practice and retry",
                     percent,
                     datetime.now().isoformat(timespec="seconds")
                 )
@@ -1157,7 +1157,7 @@ def download_code(entry_id):
     code = row["code"] or "# No code was saved for this practice entry.\n"
     header = (
         "# Reality RPG Code Vault\n"
-        f"# {row['language']} — {row['problem']}\n"
+        f"# {row['language']}: {row['problem']}\n"
         f"# {row['created_at']}\n\n"
     )
     extension = {
