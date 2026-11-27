@@ -50,6 +50,109 @@
   </section>
 
 
+
+  <section id="growth-hub" class="feature-section growth-hub">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="slash">//</span> PERSONAL DEVELOPMENT</div><h2>My Growth Hub</h2></div>
+      <span class="section-aside mono">PLAN · BUILD · BECOME</span>
+    </div>
+
+    <div class="growth-grid">
+      <article class="panel growth-panel">
+        <div class="growth-panel-head"><div><span class="growth-icon short-icon">◎</span><h3>Short-term goals</h3></div><span class="evidence-count">{{ d.goals|selectattr('goal_type','equalto','short')|list|length }} ACTIVE</span></div>
+        <p class="growth-copy">Small targets to move you forward this week or month.</p>
+        <form method="post" action="{{ url_for('add_goal') }}" class="form-stack growth-add-form">
+          <input type="hidden" name="goal_type" value="short">
+          <label>Goal title<input name="title" maxlength="120" placeholder="e.g. Finish Java basics" required></label>
+          <label>Details <span class="optional">(optional)</span><input name="description" maxlength="500" placeholder="What does success look like?"></label>
+          <div class="two-fields"><label>Target date<input type="date" name="deadline"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="0"></label></div>
+          <button class="secondary-btn full">＋ Add short-term goal</button>
+        </form>
+        <div class="growth-items">
+          {% for goal in d.goals if goal.goal_type == 'short' %}
+          <div class="growth-item">
+            <div class="growth-item-top"><strong>{{ goal.title }}</strong><span class="goal-percent">{{ goal.progress }}%</span></div>
+            {% if goal.description %}<p>{{ goal.description }}</p>{% endif %}
+            <div class="goal-track"><span style="width:{{ goal.progress }}%"></span></div>
+            <div class="growth-meta">{% if goal.deadline %}<span>Due {{ goal.deadline }}</span>{% else %}<span>No deadline</span>{% endif %}</div>
+            <details class="edit-details"><summary>Edit goal</summary>
+              <form method="post" action="{{ url_for('edit_goal', goal_id=goal.id) }}" class="form-stack compact-form">
+                <label>Title<input name="title" value="{{ goal.title }}" maxlength="120" required></label>
+                <label>Details<input name="description" value="{{ goal.description }}" maxlength="500"></label>
+                <div class="two-fields"><label>Target date<input type="date" name="deadline" value="{{ goal.deadline or '' }}"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ goal.progress }}"></label></div>
+                <button class="secondary-btn">Save changes</button>
+              </form>
+            </details>
+            <form method="post" action="{{ url_for('delete_goal', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')"><button class="text-delete">Delete goal</button></form>
+          </div>
+          {% else %}<div class="empty-state growth-empty">No short-term goals yet. Add one small win.</div>{% endfor %}
+        </div>
+      </article>
+
+      <article class="panel growth-panel">
+        <div class="growth-panel-head"><div><span class="growth-icon long-icon">✦</span><h3>Long-term goals</h3></div><span class="evidence-count">{{ d.goals|selectattr('goal_type','equalto','long')|list|length }} ACTIVE</span></div>
+        <p class="growth-copy">Big ambitions, broken into milestones you can work toward.</p>
+        <form method="post" action="{{ url_for('add_goal') }}" class="form-stack growth-add-form">
+          <input type="hidden" name="goal_type" value="long">
+          <label>Goal title<input name="title" maxlength="120" placeholder="e.g. Become an AI/ML engineer" required></label>
+          <label>Details <span class="optional">(optional)</span><input name="description" maxlength="500" placeholder="Why does this goal matter?"></label>
+          <label>Milestones <span class="optional">(optional, separate with commas)</span><textarea name="milestones" rows="2" maxlength="1000" placeholder="Learn Python, build projects, apply for internships"></textarea></label>
+          <div class="two-fields"><label>Target date<input type="date" name="deadline"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="0"></label></div>
+          <button class="secondary-btn full">＋ Add long-term goal</button>
+        </form>
+        <div class="growth-items">
+          {% for goal in d.goals if goal.goal_type == 'long' %}
+          <div class="growth-item">
+            <div class="growth-item-top"><strong>{{ goal.title }}</strong><span class="goal-percent">{{ goal.progress }}%</span></div>
+            {% if goal.description %}<p>{{ goal.description }}</p>{% endif %}
+            <div class="goal-track"><span style="width:{{ goal.progress }}%"></span></div>
+            {% if goal.milestones %}<div class="milestone-text"><b>Milestones:</b> {{ goal.milestones }}</div>{% endif %}
+            <div class="growth-meta">{% if goal.deadline %}<span>Target {{ goal.deadline }}</span>{% else %}<span>No target date</span>{% endif %}</div>
+            <details class="edit-details"><summary>Edit goal / milestones</summary>
+              <form method="post" action="{{ url_for('edit_goal', goal_id=goal.id) }}" class="form-stack compact-form">
+                <label>Title<input name="title" value="{{ goal.title }}" maxlength="120" required></label>
+                <label>Details<input name="description" value="{{ goal.description }}" maxlength="500"></label>
+                <label>Milestones<textarea name="milestones" rows="2" maxlength="1000">{{ goal.milestones }}</textarea></label>
+                <div class="two-fields"><label>Target date<input type="date" name="deadline" value="{{ goal.deadline or '' }}"></label><label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ goal.progress }}"></label></div>
+                <button class="secondary-btn">Save changes</button>
+              </form>
+            </details>
+            <form method="post" action="{{ url_for('delete_goal', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')"><button class="text-delete">Delete goal</button></form>
+          </div>
+          {% else %}<div class="empty-state growth-empty">No long-term goals yet. Think big, start small.</div>{% endfor %}
+        </div>
+      </article>
+    </div>
+
+    <article class="panel skills-panel">
+      <div class="growth-panel-head"><div><span class="growth-icon skill-icon">⌘</span><h3>Skills I Own</h3></div><span class="evidence-count">{{ d.owned_skills|length }} SKILLS</span></div>
+      <p class="growth-copy">Keep your personal skill inventory current. Add what you know and update it as you improve.</p>
+      <form method="post" action="{{ url_for('add_skill') }}" class="skill-add-form">
+        <label>Skill<input name="name" maxlength="80" placeholder="e.g. Python" required></label>
+        <label>Category<select name="category"><option>Programming</option><option>Web Development</option><option>AI &amp; Machine Learning</option><option>Tools &amp; Technologies</option><option>Soft Skills</option><option>Other</option></select></label>
+        <label>Proficiency<select name="proficiency"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <button class="primary-btn">＋ Add skill</button>
+      </form>
+      <div class="skills-grid">
+        {% for skill in d.owned_skills %}
+        <div class="skill-card">
+          <div class="skill-card-top"><strong>{{ skill.name }}</strong><span class="skill-level">{{ skill.proficiency }}</span></div>
+          <span class="skill-category">{{ skill.category }}</span>
+          <details class="edit-details"><summary>Edit skill</summary>
+            <form method="post" action="{{ url_for('edit_skill', skill_id=skill.id) }}" class="form-stack compact-form">
+              <label>Name<input name="name" value="{{ skill.name }}" maxlength="80" required></label>
+              <label>Category<input name="category" value="{{ skill.category }}" maxlength="40"></label>
+              <label>Proficiency<select name="proficiency"><option {% if skill.proficiency == 'Beginner' %}selected{% endif %}>Beginner</option><option {% if skill.proficiency == 'Intermediate' %}selected{% endif %}>Intermediate</option><option {% if skill.proficiency == 'Advanced' %}selected{% endif %}>Advanced</option></select></label>
+              <button class="secondary-btn">Save changes</button>
+            </form>
+          </details>
+          <form method="post" action="{{ url_for('delete_skill', skill_id=skill.id) }}" onsubmit="return confirm('Remove this skill?')"><button class="text-delete">Delete</button></form>
+        </div>
+        {% else %}<div class="empty-state growth-empty">Your skills collection is empty. Add your first skill above.</div>{% endfor %}
+      </div>
+    </article>
+  </section>
+
   <section id="mindset" class="feature-section">
     <div class="section-heading"><div><div class="eyebrow"><span class="slash">//</span> DAILY MINDSET</div><h2>Thought of the day</h2></div><span class="section-aside mono">YOUR WORDS · YOUR RESET</span></div>
     <article class="panel daily-thought">
