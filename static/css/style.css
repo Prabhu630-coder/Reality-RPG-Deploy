@@ -706,3 +706,54 @@ body::before,.ambient{display:none}
 /* No decorative gradients: contrast and material tones create the depth. */
 .hero-emblem,.level-panel,.level-number,.progress-fill,.fill-1,.fill-2,.fill-3,.fill-4,.fill-5,.fill-6,.fill-7,.github-card,.daily-thought,.goal-track span{background-image:none}
 @media(max-width:560px){.goal-actions{gap:6px}.goal-edit .compact-form{width:min(300px,84vw)}.skill-card .skill-actions{flex-direction:row!important;flex-wrap:nowrap}}
+
+/* VIBRANT ESPRESSO — matched to the supplied reference image */
+:root {
+  --bg: #30251F;
+  --bg-2: #382A23;
+  --surface: #49382F;
+  --surface-solid: #49382F;
+  --surface-2: #594437;
+  --field: #382A23;
+  --text: #F0E3CE;
+  --text-2: #E3D2B9;
+  --muted: #C9B49A;
+  --faint: #A99176;
+  --amber: #E6AD3F;
+  --green: #82915A;
+  --red: #DF6040;
+  --line-accent: rgba(230, 173, 63, .42);
+  --shadow-glow: 0 0 0 1px rgba(230, 173, 63, .12), 0 12px 34px rgba(20, 12, 8, .24);
+}
+
+/* Strong, clean colour blocks — no gradients or washed-out overlays */
+.brand-mark { background: #E6AD3F; color: #30251F; }
+.brand-accent, .slash, .section-heading .slash,
+.count-badge, .xp-total strong, .progress-meta span:last-child,
+.level-foot b, .quote-mark, .goal-percent { color: #E6AD3F; }
+.hero h1 span { color: #E6AD3F; -webkit-text-fill-color: #E6AD3F; }
+.rank-pill { color: #F0C66E; background: rgba(230,173,63,.17); border-color: rgba(230,173,63,.42); }
+.level-panel { background: #594437; border-color: rgba(230,173,63,.34); }
+.progress-track, .stat-track, .goal-track { background: #382A23; }
+.progress-fill { background: #E6AD3F; }
+.fill-1, .fill-4, .fill-6, .mini-line { background: #82915A; }
+.fill-2, .fill-5 { background: #E6AD3F; }
+.fill-3, .fill-7 { background: #DF6040; }
+.primary-btn { background: #DF6040; color: #FFF0DF; border-color: #DF6040; box-shadow: none; }
+.primary-btn:hover { background: #ED704F; border-color: #ED704F; color: #FFF7ED; }
+.secondary-btn { background: #82915A; border-color: #82915A; color: #FFF4E4; }
+.secondary-btn:hover { background: #929F68; border-color: #929F68; color: #FFF9EF; }
+.stat-icon, .mini-icon, .evidence-icon, .growth-icon, .long-icon { background: rgba(130,145,90,.24); border-color: rgba(157,174,111,.48); color: #C2D18D; }
+.skill-icon { background: rgba(230,173,63,.2); color: #F0C66E; }
+.tag, .tag-coding, .tag-knowledge, .tag-strength, .tag-daily-chores { background: rgba(130,145,90,.23); color: #D0DDA4; border-color: rgba(157,174,111,.42); }
+.tag-discipline { background: rgba(230,173,63,.19); color: #F3CC78; border-color: rgba(230,173,63,.4); }
+.tag-mental-health, .tag-self-building { background: rgba(223,96,64,.18); color: #F4A18A; border-color: rgba(223,96,64,.38); }
+.achieve-btn { background: rgba(130,145,90,.3); border-color: rgba(157,174,111,.52); color: #D6E3AE; }
+.achieve-btn:hover { background: rgba(130,145,90,.44); }
+.danger-btn, .delete-action-btn { background: rgba(223,96,64,.2); border-color: rgba(223,96,64,.52); color: #FFAD96; }
+.danger-btn:hover, .delete-action-btn:hover { background: rgba(223,96,64,.3); }
+.flash.success { border-color: rgba(130,145,90,.55); border-left-color: #9BAE68; color: #D6E3AE; }
+.flash.error { border-color: rgba(223,96,64,.52); border-left-color: #DF6040; color: #FFAD96; }
+.goal-track span { background: #82915A; }
+.small-action-btn:hover, .mini-action:hover { border-color: rgba(230,173,63,.62); color: #F3CC78; }
+:focus-visible { outline-color: #E6AD3F; }
